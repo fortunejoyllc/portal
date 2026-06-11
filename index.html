@@ -138,11 +138,11 @@ button{
 <script type="module">
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {
-    getAuth,
-    signInWithEmailAndPassword,
-    createUserWithEmailAndPassword,
-    sendPasswordResetEmail
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const firebaseConfig = {
@@ -162,32 +162,49 @@ const email = document.getElementById("email");
 const password = document.getElementById("password");
 const message = document.getElementById("message");
 
-document.getElementById("signupBtn").onclick = async () => {
-    try {
-        await createUserWithEmailAndPassword(auth, email.value, password.value);
-        message.textContent = "Account created.";
-    } catch (error) {
-        message.textContent = error.message;
-    }
-};
+document.getElementById("signupBtn").addEventListener("click", async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth,
+      email.value,
+      password.value
+    );
 
-document.getElementById("loginBtn").onclick = async () => {
-    try {
-        await signInWithEmailAndPassword(auth, email.value, password.value);
-        window.location.href = "https://fortunejoyllc.github.io/home/";
-    } catch (error) {
-        message.textContent = error.message;
-    }
-};
+    message.textContent = "Account created successfully.";
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.code + ": " + error.message;
+  }
+});
 
-document.getElementById("resetBtn").onclick = async () => {
-    try {
-        await sendPasswordResetEmail(auth, email.value);
-        message.textContent = "Password reset email sent.";
-    } catch (error) {
-        message.textContent = error.message;
-    }
-};
+document.getElementById("loginBtn").addEventListener("click", async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      email.value,
+      password.value
+    );
+
+    window.location.href = "https://fortunejoyllc.github.io/home/";
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.code + ": " + error.message;
+  }
+});
+
+document.getElementById("resetBtn").addEventListener("click", async () => {
+  try {
+    await sendPasswordResetEmail(
+      auth,
+      email.value
+    );
+
+    message.textContent = "Password reset email sent.";
+  } catch (error) {
+    console.error(error);
+    message.textContent = error.code + ": " + error.message;
+  }
+});
 
 </script>
 
